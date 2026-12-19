@@ -1,0 +1,6 @@
+KRYVON CLIENT - SITIO WEB
+
+Abrí index.html en tu navegador para previsualizar el sitio.
+Los recursos gráficos están en assets/.
+
+El botón de descarga está deshabilitado porque todavía no se proporcionó el instalador .exe final. Cuando exista, se podrá conectar el botón a ese archivo.

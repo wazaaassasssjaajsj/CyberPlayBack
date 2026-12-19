@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050509">
+<meta name="description" content="Kryvon Client: tu Minecraft, a tu manera.">
+<title>Kryvon Client</title><link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050509;--panel:#111116;--panel2:#25232e;--purple:#8000ff;--deep:#5000b8;--violet:#a020f0;--lav:#c77dff;--text:#f7f5fb;--muted:#aaa5b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:5;background:#050509df;backdrop-filter:blur(16px);border-bottom:1px solid #25232e}
+nav{max-width:1160px;height:74px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:900;letter-spacing:.13em}.brand img{width:38px;height:38px;object-fit:contain}
+.links{display:flex;gap:28px;color:var(--muted);font-size:13px}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:9px;background:linear-gradient(110deg,#5000b8,#8000ff,#a020f0);border:1px solid #a020f077;font-weight:800;font-size:13px;box-shadow:0 8px 28px #8000ff30}
+.btn.alt{background:#111116;border:1px solid #25232e;box-shadow:none}.btn.disabled{opacity:.6;cursor:not-allowed}
+.hero{max-width:1160px;margin:auto;min-height:630px;padding:80px 24px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;position:relative}
+.hero:before{content:"";position:absolute;z-index:-1;right:5%;top:0;width:500px;height:500px;background:radial-gradient(circle,#8000ff30,transparent 68%)}
+.eyebrow{font-size:11px;color:var(--lav);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(45px,6vw,76px);line-height:.98;letter-spacing:-.065em;margin:20px 0}
+h1 span{background:linear-gradient(90deg,#fff,#c77dff,#8000ff);color:transparent;background-clip:text}
+.lead{max-width:530px;color:var(--muted);font-size:15px;line-height:1.85}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.micro{font-size:11px;color:#81798d;margin-top:14px}
+.visual{display:grid;place-items:center;min-height:410px}.logo-box{width:min(100%,410px);aspect-ratio:1;border:1px solid #a020f033;border-radius:26px;background:linear-gradient(145deg,#25232eaa,#111116aa);display:grid;place-items:center;box-shadow:0 25px 90px #0009,0 0 75px #8000ff18}
+.logo-box img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 12px 28px #8000ff25)}
+.stats{max-width:900px;margin:0 auto 65px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat,.feature{background:#111116;border:1px solid #25232e;border-radius:13px;padding:21px;text-align:center}.stat b{display:block;font-size:13px}.stat small{color:var(--muted);font-size:11px}
+section{max-width:1160px;margin:auto;padding:65px 24px}.kicker{color:var(--lav);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;margin:13px 0}.intro{color:var(--muted);font-size:14px;line-height:1.75;max-width:620px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.feature{text-align:left;min-height:175px;background:linear-gradient(145deg,#17151f,#111116)}
+.symbol{width:37px;height:37px;border-radius:10px;background:#8000ff20;border:1px solid #a020f044;color:#c77dff;display:grid;place-items:center;margin-bottom:19px}
+.feature h3{font-size:14px;margin:0 0 9px}.feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.download{border:1px solid #8000ff55;border-radius:18px;padding:38px;background:radial-gradient(ellipse at 90% 0,#8000ff2b,transparent 50%),#111116;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.note{color:#8f879c;font-size:11px;margin-top:12px}footer{border-top:1px solid #25232e;padding:25px 24px;color:#81798d;font-size:11px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:780px){.links{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:60px}.lead{margin:auto}.actions{justify-content:center}.visual{min-height:340px}.logo-box{width:min(78vw,340px)}.features{grid-template-columns:1fr}.download{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}nav{padding:0 17px}.hero,section{padding-left:18px;padding-right:18px}}
+</style></head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="#"><img src="assets/kryvon-logo.png" alt=""><span>KRYVON CLIENT</span></a>
+<div class="links"><a href="#features">Características</a><a href="#project">El proyecto</a><a href="#download">Descargar</a></div>
+<a class="btn" href="#download">Obtener Kryvon ↗</a>
+</nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">◆ Una nueva forma de jugar</div>
+<h1>Tu Minecraft.<br><span>A tu manera.</span></h1>
+<p class="lead">Kryvon Client reúne tus versiones, perfiles y configuraciones en una experiencia clara, moderna y diseñada para quienes disfrutan personalizar Minecraft.</p>
+<div class="actions"><a class="btn disabled" href="#download" aria-disabled="true">↓ &nbsp; Descarga próximamente</a><a class="btn alt" href="#features">Conocer el proyecto</a></div>
+<div class="micro">Windows 10 / 11 · Primera versión en desarrollo</div></div>
+<div class="visual"><div class="logo-box"><img src="assets/kryvon-logo.png" alt="Logo de Kryvon Client"></div></div>
+</section>
+<div class="stats"><div class="stat"><b>Tus perfiles</b><small>Instalaciones organizadas</small></div><div class="stat"><b>Tu experiencia</b><small>Una interfaz moderna</small></div><div class="stat"><b>En desarrollo</b><small>Construido y probado por etapas</small></div></div>
+<section id="features"><div class="kicker">Diseñado para jugar</div><h2>Todo en un solo lugar.</h2><p class="intro">La idea de Kryvon es simplificar la administración de Minecraft sin perder el control sobre cómo querés jugar.</p>
+<div class="features">
+<article class="feature"><div class="symbol">▦</div><h3>Versiones y perfiles</h3><p>Organizá distintas instalaciones y mantené tus configuraciones separadas.</p></article>
+<article class="feature"><div class="symbol">◇</div><h3>Mods y personalización</h3><p>Un espacio pensado para administrar mods y cargadores compatibles.</p></article>
+<article class="feature"><div class="symbol">⚙</div><h3>Control del juego</h3><p>Accedé a opciones de Java, memoria y resolución desde el launcher.</p></article>
+</div></section>
+<section id="project"><div class="download"><div><div class="kicker">Kryvon Client</div><h2>Estamos preparando el lanzamiento.</h2><p class="intro">La página ya está lista para presentar el proyecto. El instalador todavía no está publicado; cuando tengas el archivo final, conectaremos el botón a esa versión.</p><div class="note">Descargá el cliente únicamente desde esta página oficial cuando esté disponible.</div></div><a class="btn disabled" href="#download" aria-disabled="true">Próximamente</a></div></section>
+<section id="download" style="padding-top:0"><div class="kicker">Descarga oficial</div><h2>Muy pronto.</h2><p class="intro">El botón se habilitará cuando exista un instalador comprobado. No mostramos una descarga falsa ni un archivo que todavía no existe.</p></section>
+</main>
+<footer><div class="foot"><span>© <span id="year"></span> Kryvon Client. Proyecto independiente.</span><span>No afiliado ni respaldado por Mojang Studios o Microsoft.</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
