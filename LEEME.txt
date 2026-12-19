@@ -1,0 +1,11 @@
+KRYVON CLIENT - SITIO WEB
+
+Archivos:
+- index.html: página principal.
+- assets/kryvon-logo.webp: logo original proporcionado por el usuario.
+
+Para publicar en GitHub Pages:
+1. Subir index.html y la carpeta assets a la raíz del repositorio.
+2. Mantener las rutas relativas tal como están.
+3. Los botones de Discord y X actualmente abren sus plataformas generales; reemplazá esos enlaces por la invitación y el perfil oficiales cuando estén disponibles.
+4. El botón de descarga permanece desactivado hasta que exista un instalador real.
