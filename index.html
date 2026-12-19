@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050509">
+<meta name="description" content="Kryvon Client: tu Minecraft, a tu manera.">
+<title>Kryvon Client</title><link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050509;--panel:#111116;--panel2:#25232e;--purple:#8000ff;--deep:#5000b8;--violet:#a020f0;--lav:#c77dff;--text:#f7f5fb;--muted:#aaa5b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:5;background:#050509df;backdrop-filter:blur(16px);border-bottom:1px solid #25232e}
+nav{max-width:1160px;height:74px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:900;letter-spacing:.13em}.brand img{width:38px;height:38px;object-fit:contain}
+.links{display:flex;gap:28px;color:var(--muted);font-size:13px}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:9px;background:linear-gradient(110deg,#5000b8,#8000ff,#a020f0);border:1px solid #a020f077;font-weight:800;font-size:13px;box-shadow:0 8px 28px #8000ff30}
+.btn.alt{background:#111116;border:1px solid #25232e;box-shadow:none}.btn.disabled{opacity:.6;cursor:not-allowed}
+.hero{max-width:1160px;margin:auto;min-height:630px;padding:80px 24px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;position:relative}
+.hero:before{content:"";position:absolute;z-index:-1;right:5%;top:0;width:500px;height:500px;background:radial-gradient(circle,#8000ff30,transparent 68%)}
+.eyebrow{font-size:11px;color:var(--lav);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(45px,6vw,76px);line-height:.98;letter-spacing:-.065em;margin:20px 0}
+h1 span{background:linear-gradient(90deg,#fff,#c77dff,#8000ff);color:transparent;background-clip:text}
+.lead{max-width:530px;color:var(--muted);font-size:15px;line-height:1.85}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.micro{font-size:11px;color:#81798d;margin-top:14px}
+.visual{display:grid;place-items:center;min-height:410px;perspective:1200px}
+.launcher-window{width:min(100%,560px);border:1px solid #a020f055;border-radius:14px;overflow:hidden;background:#0c0b11;box-shadow:0 35px 100px #000b,0 0 75px #8000ff20;transform:rotateY(-5deg) rotateX(2deg)}
+.launcher-top{height:34px;background:#17151f;border-bottom:1px solid #30283b;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#82798e;font-size:8px}
+.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#5000b8}.window-dots i:nth-child(2){background:#8000ff}.window-dots i:nth-child(3){background:#c77dff}
+.window-title{font-size:8px;letter-spacing:.16em;font-weight:800}.window-title span{color:#8000ff}.window-controls{font-size:10px}
+.launcher-body{display:grid;grid-template-columns:112px 1fr;min-height:300px}
+.launcher-sidebar{background:#111116;border-right:1px solid #25232e;padding:15px 9px;display:flex;flex-direction:column;gap:7px}
+.mini-brand{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:900;letter-spacing:.12em;margin:0 0 17px 3px}.mini-brand img{width:24px;height:24px;object-fit:contain}
+.side-link{font-size:9px;color:#8e8799;padding:9px 8px;border-radius:6px}.side-link b{display:inline-block;width:18px;color:#a99dbb}.side-link.active{background:#8000ff20;color:#fff;border:1px solid #8000ff38}.side-link.active b{color:#c77dff}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #25232e;padding:12px 2px 0;display:flex;align-items:center;gap:7px;font-size:8px;color:#eee}.sidebar-bottom small{color:#82798e;font-size:7px}.avatar{width:23px;height:23px;border-radius:6px;background:linear-gradient(135deg,#5000b8,#a020f0);display:grid;place-items:center;font-weight:900}
+.launcher-main{padding:20px 19px 16px;background:radial-gradient(ellipse at 90% 0,#5000b81c,transparent 48%),#0b0a10}
+.welcome-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.welcome-row small,.banner-copy small,.version-select small,.bottom-cards small{font-size:7px;letter-spacing:.16em;color:#a99dbb;font-weight:800}.welcome-row h3{font-size:17px;letter-spacing:-.04em;margin:5px 0 0}.welcome-row h3 span{color:#a020f0}.build-tag{font-size:7px;color:#c77dff;border:1px solid #8000ff55;padding:5px 7px;border-radius:4px}
+.game-banner{height:112px;border:1px solid #8000ff44;border-radius:8px;background:linear-gradient(110deg,#171020,#17111f 55%,#24103a);position:relative;overflow:hidden;padding:17px;display:flex;align-items:center}.banner-glow{position:absolute;right:15%;width:130px;height:130px;border-radius:50%;background:#8000ff40;filter:blur(35px)}.banner-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px}.banner-copy strong{font-size:25px;letter-spacing:.04em}.banner-copy span{font-size:8px;color:#b4aabd}
+.block-art{position:absolute;right:18px;bottom:10px;width:105px;height:88px;opacity:.8;transform:rotate(-12deg)}.block-art i{position:absolute;width:38px;height:38px;background:linear-gradient(135deg,#a020f0,#5000b8);border:1px solid #c77dff80;box-shadow:inset -8px -8px 0 #05050955}.block-art i:nth-child(1){left:32px;top:0}.block-art i:nth-child(2){left:10px;top:25px;background:linear-gradient(135deg,#25232e,#5000b8)}.block-art i:nth-child(3){left:54px;top:25px;background:linear-gradient(135deg,#8000ff,#25232e)}.block-art i:nth-child(4){left:32px;top:50px;background:linear-gradient(135deg,#5000b8,#111116)}.block-art i:nth-child(5){left:76px;top:50px;width:25px;height:25px}
+.launch-options{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:7px;margin-top:12px}.version-select{background:#15131b;border:1px solid #30283b;border-radius:6px;padding:8px}.version-select strong{display:block;font-size:9px;margin-top:5px}.version-select strong span{float:right;color:#a99dbb}.play-button{display:grid;place-items:center;background:linear-gradient(110deg,#5000b8,#8000ff,#a020f0);border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.08em;box-shadow:0 5px 18px #8000ff35}
+.bottom-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bottom-cards>div{background:#121117;border:1px solid #25232e;border-radius:6px;padding:8px}.bottom-cards strong{display:block;font-size:10px;margin:4px 0}.meter{display:block;height:3px;background:#30283b;border-radius:4px}.meter i{display:block;width:42%;height:100%;background:#8000ff;border-radius:4px}.substatus{font-size:7px;color:#8e8799}
+.stats{max-width:900px;margin:0 auto 65px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat,.feature{background:#111116;border:1px solid #25232e;border-radius:13px;padding:21px;text-align:center}.stat b{display:block;font-size:13px}.stat small{color:var(--muted);font-size:11px}
+section{max-width:1160px;margin:auto;padding:65px 24px}.kicker{color:var(--lav);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;margin:13px 0}.intro{color:var(--muted);font-size:14px;line-height:1.75;max-width:620px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.feature{text-align:left;min-height:175px;background:linear-gradient(145deg,#17151f,#111116)}
+.symbol{width:37px;height:37px;border-radius:10px;background:#8000ff20;border:1px solid #a020f044;color:#c77dff;display:grid;place-items:center;margin-bottom:19px}
+.feature h3{font-size:14px;margin:0 0 9px}.feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.download{border:1px solid #8000ff55;border-radius:18px;padding:38px;background:radial-gradient(ellipse at 90% 0,#8000ff2b,transparent 50%),#111116;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.note{color:#8f879c;font-size:11px;margin-top:12px}footer{border-top:1px solid #25232e;padding:25px 24px;color:#81798d;font-size:11px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:780px){.links{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:60px}.lead{margin:auto}.actions{justify-content:center}.visual{min-height:300px}.launcher-window{width:100%;transform:none}.launcher-body{grid-template-columns:88px 1fr}.launcher-sidebar{padding:12px 6px}.launcher-main{padding:14px 11px}.block-art{right:8px;opacity:.55}.features{grid-template-columns:1fr}.download{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}nav{padding:0 17px}.hero,section{padding-left:18px;padding-right:18px}}
+</style></head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="#"><img src="assets/kryvon-logo.png" alt=""><span>KRYVON CLIENT</span></a>
+<div class="links"><a href="#features">Características</a><a href="#project">El proyecto</a><a href="#download">Descargar</a></div>
+<a class="btn" href="#download">Obtener Kryvon ↗</a>
+</nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">◆ Una nueva forma de jugar</div>
+<h1>Tu Minecraft.<br><span>A tu manera.</span></h1>
+<p class="lead">Kryvon Client reúne tus versiones, perfiles y configuraciones en una experiencia clara, moderna y diseñada para quienes disfrutan personalizar Minecraft.</p>
+<div class="actions"><a class="btn disabled" href="#download" aria-disabled="true">↓ &nbsp; Descarga próximamente</a><a class="btn alt" href="#features">Conocer el proyecto</a></div>
+<div class="micro">Windows 10 / 11 · Primera versión en desarrollo</div></div>
+<div class="visual">
+  <div class="launcher-window" aria-label="Vista previa de la interfaz de Kryvon Client">
+    <div class="launcher-top">
+      <div class="window-dots"><i></i><i></i><i></i></div>
+      <div class="window-title">KRYVON CLIENT <span>／</span> HOME</div>
+      <div class="window-controls">—　□　×</div>
+    </div>
+    <div class="launcher-body">
+      <aside class="launcher-sidebar">
+        <div class="mini-brand"><img src="assets/kryvon-logo.png" alt=""><span>KRYVON</span></div>
+        <div class="side-link active"><b>⌂</b> Inicio</div>
+        <div class="side-link"><b>▦</b> Versiones</div>
+        <div class="side-link"><b>◇</b> Mods</div>
+        <div class="side-link"><b>⚙</b> Ajustes</div>
+        <div class="sidebar-bottom"><span class="avatar">K</span><span>Jugador<br><small>Perfil local</small></span></div>
+      </aside>
+      <div class="launcher-main">
+        <div class="welcome-row"><div><small>BIENVENIDO DE NUEVO</small><h3>Preparado para jugar<span>.</span></h3></div><span class="build-tag">PREVIEW</span></div>
+        <div class="game-banner">
+          <div class="banner-glow"></div>
+          <div class="banner-copy"><small>TU PRÓXIMA AVENTURA</small><strong>MINECRAFT</strong><span>Elegí tu versión y comenzá a jugar.</span></div>
+          <div class="block-art"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="launch-options">
+          <div class="version-select"><small>VERSIÓN</small><strong>1.21.x <span>⌄</span></strong></div>
+          <div class="version-select"><small>PERFIL</small><strong>Vanilla <span>⌄</span></strong></div>
+          <div class="play-button">▶　JUGAR</div>
+        </div>
+        <div class="bottom-cards">
+          <div><small>MEMORIA ASIGNADA</small><strong>4 GB</strong><span class="meter"><i></i></span></div>
+          <div><small>INSTALACIÓN</small><strong>Vanilla</strong><span class="substatus">Lista para configurar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<div class="stats"><div class="stat"><b>Tus perfiles</b><small>Instalaciones organizadas</small></div><div class="stat"><b>Tu experiencia</b><small>Una interfaz moderna</small></div><div class="stat"><b>En desarrollo</b><small>Construido y probado por etapas</small></div></div>
+<section id="features"><div class="kicker">Diseñado para jugar</div><h2>Todo en un solo lugar.</h2><p class="intro">La idea de Kryvon es simplificar la administración de Minecraft sin perder el control sobre cómo querés jugar.</p>
+<div class="features">
+<article class="feature"><div class="symbol">▦</div><h3>Versiones y perfiles</h3><p>Organizá distintas instalaciones y mantené tus configuraciones separadas.</p></article>
+<article class="feature"><div class="symbol">◇</div><h3>Mods y personalización</h3><p>Un espacio pensado para administrar mods y cargadores compatibles.</p></article>
+<article class="feature"><div class="symbol">⚙</div><h3>Control del juego</h3><p>Accedé a opciones de Java, memoria y resolución desde el launcher.</p></article>
+</div></section>
+<section id="project"><div class="download"><div><div class="kicker">Kryvon Client</div><h2>Estamos preparando el lanzamiento.</h2><p class="intro">La página ya está lista para presentar el proyecto. El instalador todavía no está publicado; cuando tengas el archivo final, conectaremos el botón a esa versión.</p><div class="note">Descargá el cliente únicamente desde esta página oficial cuando esté disponible.</div></div><a class="btn disabled" href="#download" aria-disabled="true">Próximamente</a></div></section>
+<section id="download" style="padding-top:0"><div class="kicker">Descarga oficial</div><h2>Muy pronto.</h2><p class="intro">El botón se habilitará cuando exista un instalador comprobado. No mostramos una descarga falsa ni un archivo que todavía no existe.</p></section>
+</main>
+<footer><div class="foot"><span>© <span id="year"></span> Kryvon Client. Proyecto independiente.</span><span>No afiliado ni respaldado por Mojang Studios o Microsoft.</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
