@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions
-title Kryvon Server Manager - Installer
+title Kryvon Panel - Installer
 
 echo.
-echo  KRYVON SERVER MANAGER
+echo  KRYVON PANEL
 echo  Paper 1.20.1 - Windows 11
 echo  --------------------------------------------
 echo.
