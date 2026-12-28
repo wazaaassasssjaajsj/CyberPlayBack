@@ -1,0 +1,13 @@
+{
+  "name": "kryvon-server-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Windows agent and private dashboard for a personal Paper Minecraft server",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
