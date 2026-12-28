@@ -21,7 +21,6 @@
 <header class="top"><nav>
 <a class="brand" href="#top"><img src="assets/kryvon-logo.webp" alt="Logo original de Kryvon Client"><span>KRYVON CLIENT</span></a>
 <div class="links"><a href="#features">Características</a><a href="#project">El proyecto</a><a href="#download">Descargar</a></div>
-<a class="btn" id="loginBtn" href="https://kryvon.wispbyte.app/auth/discord">Iniciar sesión</a>
 <div class="socials" aria-label="Redes y ayuda">
 <a class="social" href="https://discord.gg/yuVtXrkrbH" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5.2a18.4 18.4 0 0 0-4.5-1.4l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.4 18.4 0 0 0-4.5 1.4C1.5 9.4.7 13.5 1.1 17.5a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.7-.8-8.8-3.2-12.3ZM8.6 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
 <a class="social help" href="mailto:KryvonClientSupport@gmail.com?subject=Soporte%20Kryvon%20Client&body=Hola!%20nesecito%20ayuda." aria-label="Soporte" title="Soporte">?</a>
@@ -37,156 +36,9 @@
 <section id="features"><div class="kicker">Diseñado para jugar</div><h2>Todo en un solo lugar.</h2><p class="intro">La idea de Kryvon es simplificar la administración de Minecraft sin perder el control sobre cómo querés jugar.</p><div class="features"><article class="feature"><div class="symbol">▦</div><h3>Versiones y perfiles</h3><p>Organizá distintas instalaciones y mantené tus configuraciones separadas.</p></article><article class="feature"><div class="symbol">◇</div><h3>Mods y personalización</h3><p>Un espacio pensado para administrar mods y cargadores compatibles.</p></article><article class="feature"><div class="symbol">⚙</div><h3>Control del juego</h3><p>Accedé a opciones de Java, memoria y resolución desde el launcher.</p></article></div></section>
 <section id="project"><div class="download"><div><div class="kicker">Kryvon Client v1.0.0</div><h2>Tu próxima partida empieza acá.</h2><p class="intro">La primera versión pública de Kryvon Client ya está disponible. Descargá el paquete oficial y seguí las instrucciones incluidas para instalarlo.</p><div class="note">Windows 10 / 11 · Archivo ZIP · 232 MB aprox. · Publicado en GitHub Releases</div></div><a class="btn" href="https://github.com/wazaaassasssjaajsj/CyberPlayBack/releases/download/kryvon/kryvon-client-fase6.zip" download>↓ &nbsp; Descargar v1.0.0</a></div></section>
 <section id="download" style="padding-top:0"><div class="kicker">Descarga oficial</div><h2>Kryvon Client v1.0.0</h2><p class="intro">Ya podés descargar la primera versión pública de Kryvon Client. El archivo se descarga desde GitHub Releases para mantener el enlace oficial y verificable.</p><div class="actions"><a class="btn" href="https://github.com/wazaaassasssjaajsj/CyberPlayBack/releases/download/kryvon/kryvon-client-fase6.zip" download>↓ &nbsp; Descargar Kryvon Client</a><a class="btn alt" href="https://github.com/wazaaassasssjaajsj/CyberPlayBack/releases/tag/kryvon" target="_blank" rel="noopener">Ver versión y novedades</a></div><p class="note">Formato ZIP · 232 MB aprox. · Windows 10 / 11. Extraé el contenido y seguí el README incluido. Si esperabas un instalador .exe, revisá primero el contenido del paquete.</p></section>
-<section id="adminPanel" hidden style="padding-top:30px">
-<div class="kicker">Administración privada</div><h2>Panel de Kryvon</h2><p class="intro" id="adminStatus">Comprobando sesión...</p>
-<div class="feature" style="max-width:760px">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-<div style="display:flex;align-items:center;gap:12px"><img id="adminAvatar" alt="Avatar de Discord" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #8000ff" hidden><strong id="adminUser">Cuenta autorizada</strong></div>
-<button class="btn alt" id="logoutBtn" type="button">Cerrar sesión</button>
-</div>
-<label for="channelSelect" style="display:block;margin-top:22px">Canal de Discord</label>
-<select id="channelSelect" style="width:100%;margin-top:8px;padding:13px;background:#111116;color:#fff;border:1px solid #5000b8;border-radius:10px"></select>
-<label for="messageText" style="display:block;margin-top:18px">Mensaje</label>
-<textarea id="messageText" rows="5" maxlength="2000" placeholder="Escribí el mensaje para Discord..." style="width:100%;box-sizing:border-box;margin-top:8px;padding:13px;background:#111116;color:#fff;border:1px solid #5000b8;border-radius:10px;resize:vertical"></textarea>
-<button class="btn" id="sendBtn" type="button" style="margin-top:14px">Enviar mensaje</button><p id="sendStatus" class="note" aria-live="polite"></p>
-</div></section>
 </main>
 <footer><div class="foot"><span>© <span id="year"></span> Kryvon Client. Proyecto independiente.</span><span>No afiliado ni respaldado por Mojang Studios o Microsoft.</span></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-<script>
-(() => {
-  const API = "https://kryvon.wispbyte.app";
-  const $ = id => document.getElementById(id);
-  const panel = $("adminPanel");
-  const login = $("loginBtn");
 
-  async function api(path, options = {}) {
-    const headers = { ...(options.headers || {}) };
-    if (options.body) headers["Content-Type"] = "application/json";
-
-    const response = await fetch(API + path, {
-      ...options,
-      headers,
-      credentials: "include",
-      cache: "no-store"
-    });
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(data.error || `Error HTTP ${response.status}`);
-    }
-    return data;
-  }
-
-  async function init() {
-    login.textContent = "Comprobando sesión...";
-    login.style.pointerEvents = "none";
-
-    try {
-      console.log("[KRYVON] Comprobando sesión...");
-      const me = await api("/api/me");
-      console.log("[KRYVON] Respuesta de sesión:", me);
-
-      if (!me.authenticated || !me.user) {
-        login.textContent = "Iniciar sesión";
-        login.href = API + "/auth/discord";
-
-        if (location.hash.toLowerCase() === "#adminpanel") {
-          panel.hidden = false;
-          $("adminStatus").textContent =
-            "No se detectó una sesión activa. Volvé a iniciar sesión.";
-        }
-        return;
-      }
-
-      panel.hidden = false;
-      login.textContent = me.user.username;
-      login.href = "#adminPanel";
-      $("adminUser").textContent = me.user.username + " (propietario)";
-
-      const avatar = $("adminAvatar");
-      if (me.user.avatar) {
-        avatar.src = `https://cdn.discordapp.com/avatars/${me.user.id}/${me.user.avatar}.png?size=128`;
-        avatar.hidden = false;
-      }
-
-      $("adminStatus").textContent = "Sesión iniciada correctamente.";
-      console.log("[KRYVON] Usuario autorizado.");
-
-      if (location.hash.toLowerCase() === "#adminpanel") {
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
-      try {
-        const result = await api("/api/channels");
-        const select = $("channelSelect");
-        select.replaceChildren();
-
-        (result.channels || []).forEach(channel => {
-          const option = document.createElement("option");
-          option.value = channel.id;
-          option.textContent = "#" + channel.name;
-          select.appendChild(option);
-        });
-
-        if (!result.channels?.length) {
-          $("adminStatus").textContent =
-            "Sesión activa, pero no hay canales disponibles para el bot.";
-        }
-      } catch (error) {
-        console.error("[KRYVON] Error cargando canales:", error);
-        $("adminStatus").textContent =
-          "Sesión activa, pero no se pudieron cargar los canales: " + error.message;
-      }
-    } catch (error) {
-      console.error("[KRYVON] Error comprobando sesión:", error);
-      login.textContent = "Iniciar sesión";
-      login.href = API + "/auth/discord";
-      $("adminStatus").textContent =
-        "Error al comprobar la sesión: " + error.message;
-    } finally {
-      login.style.pointerEvents = "auto";
-    }
-  }
-
-  $("sendBtn").addEventListener("click", async () => {
-    const message = $("messageText").value.trim();
-    const channelId = $("channelSelect").value;
-
-    if (!message || !channelId) {
-      $("sendStatus").textContent = "Elegí un canal y escribí un mensaje.";
-      return;
-    }
-
-    $("sendBtn").disabled = true;
-    $("sendStatus").textContent = "Enviando...";
-
-    try {
-      await api("/api/send-message", {
-        method: "POST",
-        body: JSON.stringify({ channelId, message })
-      });
-      $("sendStatus").textContent = "Mensaje enviado correctamente.";
-      $("messageText").value = "";
-    } catch (error) {
-      console.error("[KRYVON] Error enviando mensaje:", error);
-      $("sendStatus").textContent = "No se pudo enviar: " + error.message;
-    } finally {
-      $("sendBtn").disabled = false;
-    }
-  });
-
-  $("logoutBtn").addEventListener("click", async () => {
-    try {
-      await api("/api/logout", { method: "POST" });
-    } catch (error) {
-      console.error("[KRYVON] Error cerrando sesión:", error);
-    }
-    location.href = "/";
-  });
-
-  init();
-})();
-</script>
 </body>
 </html>
