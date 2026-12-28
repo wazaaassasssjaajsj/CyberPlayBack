@@ -1,0 +1,9 @@
+{
+  "name": "kryvon-server-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Windows agent and web dashboard for a private Paper 1.20.1 server",
+  "main": "agent.js",
+  "scripts": { "start": "node agent.js" },
+  "engines": { "node": ">=20" }
+}
