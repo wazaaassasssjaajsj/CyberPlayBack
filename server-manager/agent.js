@@ -90,6 +90,7 @@ function cpuSnapshot() {
   return { idle, total };
 }
 function metrics() {
+  const cpuList = os.cpus();
   const current = cpuSnapshot();
   let cpuPercent = null;
   if (previousCpu) {
@@ -105,8 +106,8 @@ function metrics() {
   } catch {}
   return {
     cpuPercent,
-    cpuModel: os.cpus()[0]?.model || "CPU",
-    cpuCores: cpus.length,
+    cpuModel: cpuList[0]?.model || "CPU",
+    cpuCores: cpuList.length,
     memoryTotal: os.totalmem(),
     memoryFree: os.freemem(),
     memoryUsed: os.totalmem() - os.freemem(),
