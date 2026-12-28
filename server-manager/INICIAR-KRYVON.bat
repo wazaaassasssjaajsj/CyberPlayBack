@@ -51,7 +51,7 @@ if not exist "%SERVER_DIR%\%PAPER_JAR%" (
 )
 
 set "KRYVON_AGENT_TOKEN="
-for /f %%T in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString(''N'') + [guid]::NewGuid().ToString(''N'')"') do set "KRYVON_AGENT_TOKEN=%%T"
+for /f %%T in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString()"') do set "KRYVON_AGENT_TOKEN=%%T"
 if not defined KRYVON_AGENT_TOKEN (
   echo [ERROR] No se pudo generar el token local.
   pause
@@ -80,7 +80,7 @@ echo  Copia el token en el panel. No lo compartas ni lo publiques.
 echo  El agente escucha solo en tu PC; no abras puertos del router.
 echo.
 
-start "" "http://127.0.0.1:47821"
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:47821'"
 echo Iniciando agente... deja esta ventana abierta.
 echo Para detener el agente, presiona Ctrl+C.
 echo.
