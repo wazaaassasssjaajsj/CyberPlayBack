@@ -1,4 +1,4 @@
-# Kryvon Server Manager
+# Kryvon Panel
 
 Panel privado para administrar tu propio servidor Minecraft Java con Paper 1.20.1 desde Windows 10/11. No es un servicio de hosting ni está publicado en Internet.
 
