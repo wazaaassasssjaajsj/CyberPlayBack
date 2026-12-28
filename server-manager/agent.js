@@ -248,7 +248,7 @@ async function handle(req, res) {
   }
   if (req.method === "GET" && url.pathname === "/api/github/releases") {
     try {
-      const response = await fetch("https://api.github.com/repos/wazaaassasssjaajsj/Kryvon-Client/releases?per_page=5", { headers: { "Accept": "application/vnd.github+json", "User-Agent": "Kryvon-Server-Manager" }, signal: AbortSignal.timeout(8000) });
+      const response = await fetch("https://api.github.com/repos/wazaaassasssjaajsj/Kryvon-Client/releases?per_page=5", { headers: { "Accept": "application/vnd.github+json", "User-Agent": "Kryvon-Panel" }, signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error("GitHub respondió con estado " + response.status);
       const releases = await response.json();
       return send(res, 200, { releases: releases.map(r => ({ name: r.name || r.tag_name, tag: r.tag_name, url: r.html_url, published: r.published_at, prerelease: r.prerelease })) });
@@ -279,7 +279,7 @@ const server = http.createServer((req, res) => {
   });
 });
 server.listen(PORT, HOST, () => {
-  console.log("Kryvon Server Manager disponible en http://" + HOST + ":" + PORT);
+  console.log("Kryvon Panel disponible en http://" + HOST + ":" + PORT);
   console.log("Agente solo local. No publiques ni reenvíes este puerto.");
 });
 process.on("SIGINT", () => {
