@@ -1,64 +1,95 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kryvon Server Manager</title>
 <style>
-:root{color-scheme:dark;--bg:#050509;--panel:#111116;--panel2:#191820;--line:#292632;--purple:#8000ff;--deep:#5000b8;--lav:#c77dff;--text:#f7f5fb;--muted:#aaa5b6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24103d 0,transparent 38%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 5%;border-bottom:1px solid var(--line);background:#09080dcc}
-.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--lav)}.local{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:20px}
-main{max-width:1100px;margin:34px auto;padding:0 20px}.intro h1{font-size:30px;margin:0 0 8px}.intro p{color:var(--muted);margin:0 0 25px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,var(--panel),#0c0b10);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0004}.wide{grid-column:1/-1}.card h2{font-size:17px;margin:0 0 18px}.status{display:flex;align-items:center;gap:10px;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:#777}.dot.on{background:#48d597;box-shadow:0 0 12px #48d59788}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;padding:11px 17px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button.secondary{background:#292632}button:disabled{opacity:.45;cursor:not-allowed}
-input{width:100%;background:#08080c;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}input:focus{border-color:var(--purple)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 7px}
-pre{height:260px;overflow:auto;white-space:pre-wrap;background:#07070a;border:1px solid var(--line);border-radius:12px;padding:14px;color:#d9d2e5;font:12px/1.6 Consolas,monospace}.hint{color:var(--muted);font-size:12px;line-height:1.5}.row{display:flex;gap:10px}.row input{flex:1}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.row{flex-direction:column}}
+:root{color-scheme:dark;--bg:#050509;--panel:#111116;--panel2:#191820;--line:#292632;--purple:#8000ff;--deep:#5000b8;--lav:#c77dff;--text:#f7f5fb;--muted:#aaa5b6;--good:#48d597;--warn:#ffbd59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#24103d 0,transparent 36%),var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 5%;border-bottom:1px solid var(--line);background:#09080dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font-size:19px;font-weight:850;letter-spacing:.4px}.brand span{color:var(--lav)}.local{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:20px}
+main{max-width:1180px;margin:32px auto;padding:0 20px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.intro h1{font-size:29px;margin:0 0 7px}.intro p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0c0b10);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}.wide{grid-column:1/-1}.card h2{font-size:16px;margin:0 0 16px}.status{display:flex;align-items:center;gap:10px;font-weight:750}.dot{width:10px;height:10px;border-radius:50%;background:#777}.dot.on{background:var(--good);box-shadow:0 0 12px #48d59788}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:10px;padding:10px 15px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button.secondary{background:#292632}button.danger{background:#7e283b}button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea{width:100%;background:#08080c;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);outline:none;font:inherit}textarea{min-height:220px;resize:vertical;font:12px/1.55 Consolas,monospace}input:focus,textarea:focus{border-color:var(--purple)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 7px}
+pre{height:235px;overflow:auto;white-space:pre-wrap;background:#07070a;border:1px solid var(--line);border-radius:12px;padding:13px;color:#d9d2e5;font:12px/1.6 Consolas,monospace}.hint{color:var(--muted);font-size:12px;line-height:1.55}.row{display:flex;gap:9px}.row input{flex:1}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#09080e;border:1px solid var(--line);border-radius:12px;padding:13px}.metric strong{font-size:21px;display:block;margin:5px 0}.metric small{color:var(--muted)}
+.bar{height:6px;background:#292632;border-radius:10px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--lav));width:0%}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.tab{background:#191820;color:#c9c2d4;border:1px solid var(--line)}.tab.active{background:var(--deep);color:#fff;border-color:var(--purple)}
+.filelist,.items{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto}.file{display:flex;align-items:center;justify-content:space-between;text-align:left;background:#09080e;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font-weight:500}.file:hover{border-color:var(--purple)}.file small{color:var(--muted)}
+.hidden{display:none!important}.notice{padding:10px 12px;border:1px solid #4b3c64;background:#171020;border-radius:10px;color:#d9c8f3;font-size:12px;line-height:1.5;margin-bottom:14px}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.metrics{grid-template-columns:1fr}.intro{display:block}.local{display:inline-block;margin-top:12px}.row{flex-direction:column}}
 </style>
 </head>
 <body>
 <header><div class="brand">KRYVON <span>SERVER MANAGER</span></div><div class="local">● Agente local · Solo esta PC</div></header>
 <main>
-<section class="intro"><h1>Panel de administración</h1><p>Controlá tu servidor Minecraft Paper desde tu computadora.</p></section>
+<section class="intro"><div><h1>Panel de administración</h1><p>Tu servidor Paper 1.20.1, bajo tu control.</p></div><span class="pill" id="connection">Sin conectar</span></section>
+<div class="notice">Panel local privado. No compartas el token ni abras el puerto 47821 en tu router. Los plugins son código ejecutable: instalá únicamente archivos de fuentes en las que confíes.</div>
 <div class="grid">
-<section class="card"><h2>Estado del servidor</h2><div class="status"><i class="dot" id="dot"></i><span id="status">Comprobando...</span></div><p class="hint" id="details">Paper 1.20.1 · Agente local</p><div class="actions"><button id="start">Iniciar servidor</button><button class="secondary" id="stop">Detener servidor</button></div></section>
-<section class="card"><h2>Acceso seguro</h2><label for="token">Token de sesión del agente</label><input id="token" type="password" autocomplete="off" placeholder="Pegá el token que muestra el BAT"><div class="actions"><button id="save">Conectar</button></div><p class="hint">El token se conserva solo en esta pestaña del navegador. No lo compartas.</p></section>
-<section class="card wide"><h2>Consola</h2><pre id="console">Conectá el agente para ver la consola.</pre><div class="row"><input id="command" maxlength="500" placeholder="Escribí un comando de consola..."><button id="send">Enviar</button></div></section>
-<section class="card wide"><h2>Información</h2><p class="hint">Esta primera versión administra un servidor Paper local. El panel todavía no está publicado en Internet ni conectado a un dominio. No abras ni reenvíes el puerto 47821 de tu router.</p></section>
+<section class="card"><h2>Estado del servidor</h2><div class="status"><i class="dot" id="dot"></i><span id="status">Comprobando...</span></div><p class="hint" id="details">Paper · Agente local</p><div class="actions"><button id="start">Iniciar servidor</button><button class="secondary" id="stop">Detener servidor</button></div></section>
+<section class="card"><h2>Acceso seguro</h2><label for="token">Token de sesión del agente</label><input id="token" type="password" autocomplete="off" placeholder="Pegá el token que muestra el BAT"><div class="actions"><button id="save">Conectar</button></div><p class="hint">Se guarda solo en esta pestaña del navegador.</p></section>
+<section class="card wide"><div class="sectionhead"><h2>Rendimiento del equipo</h2><span class="pill">Métricas locales</span></div><div class="metrics">
+<div class="metric"><small>CPU</small><strong id="cpu">—</strong><small id="cpuInfo">Calculando...</small><div class="bar"><i id="cpuBar"></i></div></div>
+<div class="metric"><small>Memoria RAM</small><strong id="ram">—</strong><small id="ramInfo">—</small><div class="bar"><i id="ramBar"></i></div></div>
+<div class="metric"><small>Almacenamiento</small><strong id="disk">—</strong><small id="diskInfo">Volumen del servidor</small><div class="bar"><i id="diskBar"></i></div></div>
+</div><p class="hint">CPU y RAM reflejan el equipo completo, no únicamente el proceso de Minecraft.</p></section>
+<section class="card wide"><h2>Consola del servidor</h2><pre id="console">Conectá el agente para ver la consola.</pre><div class="row"><input id="command" maxlength="500" placeholder="Escribí un comando de consola..."><button id="send">Enviar</button></div></section>
+<section class="card wide">
+<div class="tabs"><button class="tab active" data-tab="files">Archivos</button><button class="tab" data-tab="plugins">Plugins</button><button class="tab" data-tab="backups">Backups</button><button class="tab" data-tab="github">GitHub</button></div>
+<div id="filesPanel"><div class="sectionhead"><h2>Explorador de archivos</h2><span class="pill" id="filePath">/</span></div><div class="row"><button class="secondary" id="up">Subir carpeta</button><button class="secondary" id="refreshFiles">Actualizar</button></div><div class="filelist" id="fileList" style="margin-top:12px">Conectá el agente.</div><div id="editor" class="hidden" style="margin-top:16px"><label id="editorLabel">Archivo</label><textarea id="fileContent" spellcheck="false"></textarea><div class="actions"><button id="saveFile">Guardar cambios</button><button class="secondary" id="closeEditor">Cerrar</button></div><p class="hint">Solo se permite editar archivos de texto y configuración dentro de la carpeta del servidor.</p></div></div>
+<div id="pluginsPanel" class="hidden"><div class="sectionhead"><h2>Plugins instalados</h2><button class="secondary" id="refreshPlugins">Actualizar</button></div><div class="items" id="pluginList">Conectá el agente.</div><p class="hint">Esta versión muestra los plugins instalados. Para instalar uno, colocá su archivo .jar en la carpeta plugins del servidor y reiniciá Paper. Usá solo fuentes confiables.</p></div>
+<div id="backupsPanel" class="hidden"><div class="sectionhead"><h2>Copias de seguridad</h2><button id="createBackup">Crear backup ZIP</button></div><p class="hint" id="backupDir">Los backups se guardan fuera de la carpeta del servidor.</p><div class="items" id="backupList">Conectá el agente.</div><p class="hint">Restaurar reemplaza archivos del servidor. El servidor debe estar detenido; antes de restaurar se crea automáticamente otro backup.</p></div>
+<div id="githubPanel" class="hidden"><div class="sectionhead"><h2>Versiones de GitHub</h2><button class="secondary" id="refreshGithub">Actualizar</button></div><div class="items" id="releaseList">Consultá las versiones publicadas del repositorio Kryvon-Client.</div><p class="hint">La integración consulta versiones públicas; todavía no realiza actualizaciones automáticas del servidor.</p></div>
+</section>
+<section class="card wide"><h2>Dominio y acceso remoto</h2><p class="hint">La dirección de juego <b>mc.kryvonclient.xyz</b> se configura en los DNS de Hostinger apuntando a tu conexión pública y al puerto de Minecraft. El panel privado es otro servicio: antes de asignarle un dominio debe configurarse un túnel con autenticación fuerte. No se activa automáticamente desde esta versión.</p></section>
 </div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let token=sessionStorage.getItem("kryvonToken")||"";
+let token=sessionStorage.getItem("kryvonToken")||"", currentPath=".", openFile="";
 $("token").value=token;
+const fmtBytes=n=>{if(!Number.isFinite(n))return "—";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+" "+u[i];};
 async function api(route,method="GET",body){
- const headers={"x-kryvon-token":token};
- if(body){headers["Content-Type"]="application/json";}
+ const headers={"x-kryvon-token":token};if(body)headers["Content-Type"]="application/json";
  const response=await fetch("/api/"+route,{method,headers,body:body?JSON.stringify(body):undefined});
  const data=await response.json().catch(()=>({error:"Respuesta no válida"}));
- if(!response.ok)throw new Error(data.error||"Error de conexión");
- return data;
+ if(!response.ok)throw new Error(data.error||"Error de conexión");return data;
 }
-function message(text){$("status").textContent=text;}
-async function refresh(){
- if(!token){message("Falta conectar el token");return;}
- try{
-  const s=await api("status");
-  $("dot").className="dot"+(s.running?" on":"");
-  message(s.running?"Servidor iniciado":"Servidor detenido");
-  $("details").textContent="Carpeta: "+s.serverDir+" · JAR: "+s.jar;
-  const c=await api("console");$("console").textContent=(c.lines||[]).join("\n")||"Sin registros todavía.";
-  $("console").scrollTop=$("console").scrollHeight;
- }catch(e){$("dot").className="dot";message(e.message);}
+function setStatus(text){$("status").textContent=text;}
+function setConnection(ok){$("connection").textContent=ok?"Agente conectado":"Sin conectar";}
+async function refreshStatus(){
+ if(!token){setStatus("Falta conectar el token");setConnection(false);return;}
+ try{const s=await api("status");$("dot").className="dot"+(s.running?" on":"");setStatus(s.running?"Servidor iniciado":"Servidor detenido");$("details").textContent="Carpeta: "+s.serverDir+" · JAR: "+s.jar;setConnection(true);
+ const c=await api("console");$("console").textContent=(c.lines||[]).join("\n")||"Sin registros todavía.";$("console").scrollTop=$("console").scrollHeight;
+ }catch(e){$("dot").className="dot";setStatus(e.message);setConnection(false);}
 }
-$("save").onclick=()=>{token=$("token").value.trim();sessionStorage.setItem("kryvonToken",token);refresh();};
-$("start").onclick=async()=>{try{await api("start","POST",{});refresh();}catch(e){message(e.message);}};
-$("stop").onclick=async()=>{try{await api("stop","POST",{});refresh();}catch(e){message(e.message);}};
-async function sendCommand(){const command=$("command").value.trim();if(!command)return;try{await api("command","POST",{command});$("command").value="";refresh();}catch(e){message(e.message);}}
-$("send").onclick=sendCommand;
-$("command").addEventListener("keydown",e=>{if(e.key==="Enter")sendCommand();});
-refresh();setInterval(refresh,3000);
+async function refreshMetrics(){if(!token)return;try{const m=await api("metrics");
+ const cpu=m.cpuPercent;$("cpu").textContent=cpu===null?"Midiendo…":cpu+"%";$("cpuInfo").textContent=m.cpuCores+" núcleos · "+m.cpuModel;$("cpuBar").style.width=(cpu??0)+"%";
+ const rp=m.memoryUsed/m.memoryTotal*100;$("ram").textContent=fmtBytes(m.memoryUsed);$("ramInfo").textContent=fmtBytes(m.memoryTotal)+" total · "+rp.toFixed(0)+"% usado";$("ramBar").style.width=rp+"%";
+ if(m.disk&&m.disk.totalBytes){const used=m.disk.totalBytes-m.disk.freeBytes,dp=used/m.disk.totalBytes*100;$("disk").textContent=fmtBytes(used);$("diskInfo").textContent=fmtBytes(m.disk.totalBytes)+" total · "+dp.toFixed(0)+"% usado";$("diskBar").style.width=dp+"%";}
+ }catch(e){}}
+async function loadFiles(path=currentPath){currentPath=path; $("filePath").textContent=path; $("fileList").textContent="Cargando...";
+ try{const d=await api("files?path="+encodeURIComponent(path));$("fileList").replaceChildren();
+ if(path!=="."){const b=document.createElement("button");b.className="file";b.textContent="⬆ ..";b.onclick=()=>loadFiles(path.split(/[\\/]/).slice(0,-1).join("/")||".");$("fileList").append(b);}
+ for(const item of d.items){const b=document.createElement("button");b.className="file";const left=document.createElement("span");left.textContent=(item.type==="directory"?"📁 ":"📄 ")+item.name;const right=document.createElement("small");right.textContent=item.type==="file"?fmtBytes(item.size):"Carpeta";b.append(left,right);
+ b.onclick=()=>{const next=path==="."?item.name:path+"/"+item.name;if(item.type==="directory")loadFiles(next);else openTextFile(next);};$("fileList").append(b);}
+ if(!d.items.length)$("fileList").textContent="Esta carpeta está vacía.";
+ }catch(e){$("fileList").textContent=e.message;}}
+async function openTextFile(path){try{const d=await api("file?path="+encodeURIComponent(path));openFile=path;$("editorLabel").textContent=path;$("fileContent").value=d.content;$("editor").classList.remove("hidden");}catch(e){alert(e.message);}}
+async function loadPlugins(){try{const d=await api("plugins");$("pluginList").replaceChildren();if(!d.plugins.length){$("pluginList").textContent="No se encontraron plugins en la carpeta plugins.";return;}for(const p of d.plugins){const el=document.createElement("div");el.className="file";const n=document.createElement("span");n.textContent=(p.type==="plugin"?"🧩 ":"📁 ")+p.name;const s=document.createElement("small");s.textContent=p.size===null?"Carpeta":fmtBytes(p.size);el.append(n,s);$("pluginList").append(el);}}catch(e){$("pluginList").textContent=e.message;}}
+async function loadBackups(){try{const d=await api("backups");$("backupDir").textContent="Ubicación: "+d.directory;$("backupList").replaceChildren();if(!d.backups.length){$("backupList").textContent="Todavía no hay copias de seguridad.";return;}for(const b of d.backups){const el=document.createElement("div");el.className="file";const info=document.createElement("span");info.textContent=b.name+" · "+fmtBytes(b.size);const restore=document.createElement("button");restore.className="danger";restore.textContent="Restaurar";restore.onclick=async()=>{if(!confirm("Esto restaurará los archivos del servidor. Debe estar detenido. ¿Continuar?"))return;try{const r=await api("restore","POST",{name:b.name});alert(r.message);loadBackups();}catch(e){alert(e.message);}};el.append(info,restore);$("backupList").append(el);}}catch(e){$("backupList").textContent=e.message;}}
+async function loadGithub(){try{const d=await api("github/releases");$("releaseList").replaceChildren();if(!d.releases.length){$("releaseList").textContent="No hay versiones publicadas.";return;}for(const r of d.releases){const a=document.createElement("a");a.className="file";a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(r.name||r.tag)+" · "+r.tag+(r.prerelease?" · Pre-lanzamiento":"");$("releaseList").append(a);}}catch(e){$("releaseList").textContent=e.message;}}
+$("save").onclick=()=>{token=$("token").value.trim();sessionStorage.setItem("kryvonToken",token);refreshStatus();refreshMetrics();loadFiles();};
+$("start").onclick=async()=>{try{await api("start","POST",{});refreshStatus();}catch(e){setStatus(e.message);}};
+$("stop").onclick=async()=>{try{await api("stop","POST",{});refreshStatus();}catch(e){setStatus(e.message);}};
+async function sendCommand(){const command=$("command").value.trim();if(!command)return;try{await api("command","POST",{command});$("command").value="";refreshStatus();}catch(e){setStatus(e.message);}}
+$("send").onclick=sendCommand;$("command").addEventListener("keydown",e=>{if(e.key==="Enter")sendCommand();});
+$("up").onclick=()=>loadFiles(currentPath.split(/[\\/]/).slice(0,-1).join("/")||".");$("refreshFiles").onclick=()=>loadFiles();$("closeEditor").onclick=()=>$("editor").classList.add("hidden");
+$("saveFile").onclick=async()=>{if(!openFile)return;try{const r=await api("file","PUT",{path:openFile,content:$("fileContent").value});alert(r.message);}catch(e){alert(e.message);}};
+$("refreshPlugins").onclick=loadPlugins;$("createBackup").onclick=async()=>{if(!confirm("Crear un ZIP con los archivos del servidor? Puede tardar y ocupar bastante espacio."))return;try{const r=await api("backup","POST",{});alert("Backup creado: "+r.name);loadBackups();}catch(e){alert(e.message);}};$("refreshGithub").onclick=loadGithub;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["files","plugins","backups","github"].forEach(id=>$(id+"Panel").classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="files")loadFiles();if(b.dataset.tab==="plugins")loadPlugins();if(b.dataset.tab==="backups")loadBackups();if(b.dataset.tab==="github")loadGithub();});
+if(token){refreshStatus();refreshMetrics();loadFiles();}else{setStatus("Falta conectar el token");$("fileList").textContent="Conectá el agente.";}
+setInterval(()=>{refreshStatus();refreshMetrics();},4000);
 </script>
-</body>
-</html>
+</body></html>
