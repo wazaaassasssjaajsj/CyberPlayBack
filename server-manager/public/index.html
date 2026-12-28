@@ -60,14 +60,14 @@ function renderLogs(lines){
  el.replaceChildren();
  for(const line of lastLogSnapshot){
   const row=document.createElement("span");row.className="log-line";
-  const match=String(line).match(/^(\\[[^\\]]+\\])\\s?(.*)$/);
+  const match=String(line).match(/^(\[[^\]]+\])\s?(.*)$/);
   const stamp=document.createElement("span");stamp.className="log-time";stamp.textContent=match?match[1]+" ":"";
   const msg=document.createElement("span");msg.className="log-message";
   const content=match?match[2]:String(line);msg.textContent=content;
-  if(/\\b(ERROR|SEVERE|FATAL|EXCEPTION)\\b/i.test(content))msg.classList.add("log-error");
-  else if(/\\b(WARN|WARNING)\\b/i.test(content))msg.classList.add("log-warning");
-  else if(/\\b(SUCCESS|DONE|LISTO|COMPLETADO)\\b/i.test(content))msg.classList.add("log-success");
-  else if(/\\b(INFO|INFORMACIÓN)\\b/i.test(content))msg.classList.add("log-info");
+  if(/\b(ERROR|SEVERE|FATAL|EXCEPTION)\b/i.test(content))msg.classList.add("log-error");
+  else if(/\b(WARN|WARNING)\b/i.test(content))msg.classList.add("log-warning");
+  else if(/\b(SUCCESS|DONE|LISTO|COMPLETADO)\b/i.test(content))msg.classList.add("log-success");
+  else if(/\b(INFO|INFORMACIÓN)\b/i.test(content))msg.classList.add("log-info");
   else if(/^(> |\\$ |Comando:)/i.test(content))msg.classList.add("log-command");
   row.append(stamp,msg);el.append(row);
  }
