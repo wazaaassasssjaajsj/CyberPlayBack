@@ -5,53 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050509">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Kryvon Client está en mantenimiento. Estamos preparando mejoras para el sitio oficial.">
-<title>Kryvon Client — Mantenimiento</title>
+<meta name="description" content="La página de Kryvon Client está en mantenimiento.">
+<title>Kryvon Client - Mantenimiento</title>
 <link rel="icon" type="image/webp" href="assets/kryvon-logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050509;--panel:#111116;--line:#292632;--purple:#8000ff;--lav:#c77dff;--text:#f7f5fb;--muted:#aaa5b6;--red:#ff343d}
 *{box-sizing:border-box}
-html,body{min-height:100%;margin:0}
-body{min-height:100vh;overflow:hidden;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 0%,#241038 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-.scene{position:relative;width:min(100%,900px);min-height:620px;display:grid;place-items:center;isolation:isolate}
-.tape{position:absolute;z-index:-1;left:50%;top:50%;width:145%;height:62px;display:flex;align-items:center;justify-content:space-around;gap:30px;overflow:hidden;border-top:1px solid #ff777788;border-bottom:1px solid #ff777788;background:repeating-linear-gradient(135deg,#171116 0 18px,#ff343d 18px 36px);color:#fff;font-size:12px;font-weight:900;letter-spacing:.2em;white-space:nowrap;text-shadow:0 1px 4px #000;box-shadow:0 10px 35px #0009}
-.tape span{background:#100d12d9;padding:7px 12px;border-radius:3px}
-.tape.one{transform:translate(-50%,-50%) rotate(24deg)}
-.tape.two{transform:translate(-50%,-50%) rotate(-24deg)}
-.panel{position:relative;width:min(100%,520px);padding:42px 38px 36px;text-align:center;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(145deg,#17151eF5,#0c0b10F7);box-shadow:0 28px 100px #000c,0 0 70px #8000ff18;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:34px;color:#f7f5fb;font-size:12px;font-weight:900;letter-spacing:.2em}
-.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ff343d55;border-radius:999px;background:#ff343d12;color:#ff6269;font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #ff343d}
-h1{margin:22px 0 13px;color:#ff454d;font-size:clamp(36px,8vw,54px);line-height:1;letter-spacing:-.065em;font-weight:900}
-.description{max-width:390px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.85}
-.rule{width:52px;height:2px;margin:27px auto;background:linear-gradient(90deg,transparent,var(--purple),transparent)}
-.note{margin:0;color:#81798d;font-size:11px;line-height:1.8}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:27px}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;border:1px solid #ffffff1c;border-radius:11px;background:#ffffff08;color:#eeeaf5;font-size:12px;font-weight:700;text-decoration:none;transition:.2s}
-.button:hover{border-color:#8000ff88;background:#8000ff18;transform:translateY(-2px)}
-.footer{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#686273;font-size:10px;letter-spacing:.04em}
-@media(max-width:600px){body{padding:14px}.scene{min-height:570px}.panel{padding:34px 22px 29px;border-radius:19px}.tape{height:48px;font-size:9px;gap:16px}.brand{margin-bottom:28px}.description{font-size:13px}.footer{bottom:0}}
-@media(prefers-reduced-motion:no-preference){.dot{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px #ff343d}}}
+body{margin:0;min-height:100vh;background:#050509;color:#f7f5fb;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+main{width:100%;max-width:620px}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:34px;font-size:13px;font-weight:bold;letter-spacing:3px}
+.logo img{width:38px;height:38px;object-fit:contain}
+.warning{height:38px;width:125%;margin-left:-12.5%;overflow:hidden;display:flex;align-items:center;justify-content:space-around;gap:24px;background:repeating-linear-gradient(135deg,#171116 0 13px,#b91f2a 13px 26px);border-top:1px solid #e34b54;border-bottom:1px solid #e34b54;color:white;font-size:10px;font-weight:bold;letter-spacing:2px;white-space:nowrap}
+.warning span{background:#09080be8;padding:5px 8px}
+.warning.first{transform:rotate(7deg);margin-bottom:-18px}
+.warning.second{transform:rotate(-7deg);margin-top:-18px}
+h1{position:relative;margin:34px 0 16px;color:#ed343e;font-size:clamp(34px,8vw,52px);letter-spacing:1px}
+p{position:relative;max-width:470px;margin:0 auto;color:#aaa5b6;font-size:15px;line-height:1.7}
+.small{margin-top:20px;font-size:12px;color:#77717f}
+.links{margin-top:28px;font-size:13px}
+a{color:#c77dff;text-decoration:none}
+a:hover{text-decoration:underline}
+footer{margin-top:65px;color:#625d69;font-size:11px}
+@media(max-width:480px){.warning{height:32px;font-size:8px;gap:12px}.logo{margin-bottom:28px}p{font-size:14px}footer{margin-top:48px}}
 </style>
 </head>
 <body>
-<main class="scene" aria-labelledby="title">
-  <div class="tape one" aria-hidden="true"><span>UNDER MAINTENANCE</span><span>KRYVON CLIENT</span><span>UNDER MAINTENANCE</span></div>
-  <div class="tape two" aria-hidden="true"><span>KRYVON CLIENT</span><span>UNDER MAINTENANCE</span><span>KRYVON CLIENT</span></div>
-  <section class="panel">
-    <div class="brand"><img src="assets/kryvon-logo.webp" alt=""><span>KRYVON CLIENT</span></div>
-    <div class="status"><i class="dot"></i> Sitio temporalmente fuera de servicio</div>
-    <h1 id="title">MANTENIMIENTO</h1>
-    <p class="description">Estamos trabajando en mejoras para la página oficial de Kryvon Client. Volveremos a estar disponibles cuando todo esté listo.</p>
-    <div class="rule"></div>
-    <p class="note">No hay una fecha de regreso confirmada por el momento.<br>Gracias por tu paciencia.</p>
-    <div class="actions"><a class="button" href="https://discord.gg/yuVtXrkrbH" target="_blank" rel="noopener">Comunidad de Discord</a><a class="button" href="https://x.com/KryvonClient" target="_blank" rel="noopener">Seguir novedades en X</a></div>
-  </section>
-  <div class="footer">© 2026 Kryvon Client · Sitio oficial</div>
+<main>
+  <div class="logo"><img src="assets/kryvon-logo.webp" alt="Kryvon Client"><span>KRYVON CLIENT</span></div>
+  <div class="warning first" aria-hidden="true"><span>ATENCIÓN</span><span>MANTENIMIENTO</span><span>ATENCIÓN</span></div>
+  <div class="warning second" aria-hidden="true"><span>MANTENIMIENTO</span><span>KRYVON CLIENT</span><span>MANTENIMIENTO</span></div>
+  <h1>PÁGINA EN MANTENIMIENTO</h1>
+  <p>Estamos haciendo algunos cambios en nuestra página. Por ahora no se encuentra disponible. Volveremos a abrirla cuando esté todo listo.</p>
+  <p class="small">Gracias por la paciencia.</p>
+  <div class="links"><a href="https://discord.gg/yuVtXrkrbH" target="_blank" rel="noopener">Discord</a> &nbsp;·&nbsp; <a href="https://x.com/KryvonClient" target="_blank" rel="noopener">X / Novedades</a></div>
+  <footer>© 2026 Kryvon Client</footer>
 </main>
 </body>
 </html>
