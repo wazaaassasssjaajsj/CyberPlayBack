@@ -22,15 +22,68 @@ pre{height:300px;overflow:auto;white-space:pre-wrap;background:#050507;border:1p
 .filelist,.items{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto}.file{display:flex;align-items:center;justify-content:space-between;text-align:left;background:#09080e;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font-weight:500}.file:hover{border-color:var(--purple)}.file small{color:var(--muted)}
 .hidden{display:none!important}.notice{padding:10px 12px;border:1px solid #4b3c64;background:#171020;border-radius:10px;color:#d9c8f3;font-size:12px;line-height:1.5;margin-bottom:14px}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.metrics{grid-template-columns:1fr}.intro{display:block}.local{display:inline-block;margin-top:12px}.row{flex-direction:column}}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 52% -22%,#241038 0,transparent 42%),#050509}
+header{padding:17px max(5%,calc((100vw - 1320px)/2));min-height:76px;background:#08070def;border-bottom:1px solid #292632}
+.brand{font-size:17px;letter-spacing:.12em;font-weight:900}.brand span{color:#c77dff}
+.local{background:#111116;border-color:#292632;padding:9px 14px}
+main{max-width:1320px;margin:28px auto;padding:0 28px 70px}
+.intro{margin:0 0 22px;padding:20px 0 23px;border-bottom:1px solid #292632}
+.intro h1{font-size:clamp(27px,3vw,36px);letter-spacing:-.055em;font-weight:800}
+.intro p{font-size:13px;line-height:1.7}
+.grid{gap:18px}
+.card{background:linear-gradient(145deg,#14131a 0%,#0e0d13 100%);border:1px solid #292632;border-radius:18px;padding:23px;box-shadow:0 14px 45px #0002}
+.card h2{font-size:15px;font-weight:750;letter-spacing:-.02em}
+button{border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,#5000b8,#8000ff,#a020f0);box-shadow:0 7px 22px #8000ff20;transition:transform .18s,border-color .18s,filter .18s}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.12)}
+button.secondary{background:#191820;border:1px solid #35313f;box-shadow:none}
+button.danger{background:#672538;box-shadow:none}
+input,textarea{background:#08070d;border-color:#302b3a;border-radius:11px}
+input:focus,textarea:focus{border-color:#8000ff;box-shadow:0 0 0 3px #8000ff18}
+pre{background:#07060a;border:1px solid #292632;border-radius:13px}
+.metric{background:#0b0a10;border-color:#292632;border-radius:13px;padding:15px}
+.metric strong{font-size:23px;letter-spacing:-.04em}
+.tabs{gap:8px;margin-bottom:20px}
+.tab{border-radius:10px;background:#191820;border:1px solid #292632}
+.tab.active{background:linear-gradient(110deg,#5000b8,#8000ff);border-color:#a020f0;box-shadow:0 7px 22px #8000ff22}
+.file{border-radius:11px;background:#09080e;border-color:#292632;padding:12px 14px}
+.file:hover{background:#14101c;border-color:#7131b3}
+.notice{background:#171020;border-color:#4b3266;border-radius:12px;padding:13px 15px}
+.pill{background:#0b0a10;border-color:#302b3a}
+.section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.section-nav a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:#111116;border:1px solid #292632;color:#aaa5b6;font-size:12px;font-weight:650;text-decoration:none;transition:.18s}
+.section-nav a:hover{color:#fff;border-color:#8000ff;background:#8000ff14}
+.section-nav a strong{color:#c77dff;font-weight:750}
+.bot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+.bot-feature{background:#0b0a10;border:1px solid #292632;border-radius:13px;padding:15px}
+.bot-feature b{display:block;font-size:12px;margin-bottom:6px}
+.bot-feature small{display:block;color:#aaa5b6;font-size:11px;line-height:1.6}
+.bot-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bot-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#8000ff1b;border:1px solid #a020f044;color:#c77dff;font-size:19px}
+.bot-head{display:flex;align-items:center;gap:12px}
+.bot-head .bot-copy{min-width:0;flex:1}
+.bot-head h2{margin:0 0 5px}
+.bot-subtitle{font-size:12px;color:#aaa5b6}
+.bot-pending{font-size:10px;font-weight:800;letter-spacing:.08em;color:#e7c78d;background:#332714;border:1px solid #5b4524;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.bot-foot{margin-top:14px;padding:12px 14px;border-radius:11px;background:#100d15;border:1px solid #30233c;color:#aaa5b6;font-size:11px;line-height:1.65}
+#discord{scroll-margin-top:100px}
+@media(max-width:760px){main{padding:0 15px 50px}.bot-grid{grid-template-columns:1fr}.card{padding:18px}.section-nav{gap:6px}.section-nav a{padding:9px 11px}}
+
 </style>
 </head>
 <body>
 <header><div class="brand">KRYVON <span>PANEL</span></div><div class="local">● Agente local · Solo esta PC</div></header>
-<main>
+<main id="dashboard">
 <section class="intro"><div><h1>Panel de administración</h1><p>Tu servidor Paper 1.20.1, bajo tu control.</p></div><span class="pill" id="connection">Sin conectar</span></section>
+<nav class="section-nav" aria-label="Secciones del panel">
+<a href="#dashboard"><strong>01</strong> Inicio</a>
+<a href="#minecraft-status"><strong>02</strong> Minecraft</a>
+<a href="#discord"><strong>03</strong> Kryvon Bot</a>
+</nav>
 <div class="notice">Panel local privado. No compartas el token ni abras el puerto 47821 en tu router. Los plugins son código ejecutable: instalá únicamente archivos de fuentes en las que confíes.</div>
 <div class="grid">
-<section class="card"><h2>Estado del servidor</h2><div class="status"><i class="dot" id="dot"></i><span id="status">Comprobando...</span></div><p class="hint" id="details">Paper · Agente local</p><div class="actions"><button id="start">Iniciar servidor</button><button class="secondary" id="stop">Detener servidor</button></div></section>
+<section class="card" id="minecraft-status"><h2>Estado del servidor</h2><div class="status"><i class="dot" id="dot"></i><span id="status">Comprobando...</span></div><p class="hint" id="details">Paper · Agente local</p><div class="actions"><button id="start">Iniciar servidor</button><button class="secondary" id="stop">Detener servidor</button></div></section>
 <section class="card"><h2>Acceso seguro</h2><label for="token">Token de sesión del agente</label><input id="token" type="password" autocomplete="off" placeholder="Pegá el token que muestra el BAT"><div class="actions"><button id="save">Conectar</button></div><p class="hint">Se guarda solo en esta pestaña del navegador.</p></section>
 <section class="card wide"><div class="sectionhead"><h2>Rendimiento del equipo</h2><span class="pill">Métricas locales</span></div><div class="metrics">
 <div class="metric"><small>CPU</small><strong id="cpu">—</strong><small id="cpuInfo">Calculando...</small><div class="bar"><i id="cpuBar"></i></div></div>
@@ -44,6 +97,20 @@ pre{height:300px;overflow:auto;white-space:pre-wrap;background:#050507;border:1p
 <div id="pluginsPanel" class="hidden"><div class="sectionhead"><h2>Plugins instalados</h2><button class="secondary" id="refreshPlugins">Actualizar</button></div><div class="items" id="pluginList">Conectá el agente.</div><p class="hint">Esta versión muestra los plugins instalados. Para instalar uno, colocá su archivo .jar en la carpeta plugins del servidor y reiniciá Paper. Usá solo fuentes confiables.</p></div>
 <div id="backupsPanel" class="hidden"><div class="sectionhead"><h2>Copias de seguridad</h2><button id="createBackup">Crear backup ZIP</button></div><p class="hint" id="backupDir">Los backups se guardan fuera de la carpeta del servidor.</p><div class="items" id="backupList">Conectá el agente.</div><p class="hint">Restaurar reemplaza archivos del servidor. El servidor debe estar detenido; antes de restaurar se crea automáticamente otro backup.</p></div>
 <div id="githubPanel" class="hidden"><div class="sectionhead"><h2>Versiones de GitHub</h2><button class="secondary" id="refreshGithub">Actualizar</button></div><div class="items" id="releaseList">Consultá las versiones publicadas del repositorio Kryvon-Client.</div><p class="hint">La integración consulta versiones públicas; todavía no realiza actualizaciones automáticas del servidor.</p></div>
+</section>
+
+<section class="card wide" id="discord">
+<div class="bot-head">
+ <div class="bot-mark">◈</div>
+ <div class="bot-copy"><h2>Kryvon Bot · Discord</h2><div class="bot-subtitle">Administración de la comunidad desde Kryvon Panel.</div></div>
+ <span class="bot-pending">INTEGRACIÓN PENDIENTE</span>
+</div>
+<div class="bot-grid">
+ <div class="bot-feature"><b>Estado del bot</b><small>Conexión y latencia desde el backend alojado en Wispbyte.</small></div>
+ <div class="bot-feature"><b>Mensajes y tickets</b><small>Consultar solicitudes de soporte y responderlas desde el panel.</small></div>
+ <div class="bot-feature"><b>Moderación y registros</b><small>Consultar eventos y herramientas de administración del servidor Discord.</small></div>
+</div>
+<div class="bot-foot">El bot sigue alojado en Wispbyte. Esta sección ya queda incorporada al diseño, pero todavía no está conectada: falta enlazarla de forma autenticada con los endpoints reales del backend. No introduzcas aquí el token del bot ni el secreto de Discord.</div>
 </section>
 <section class="card wide"><h2>Dominio y acceso remoto</h2><p class="hint">La dirección de juego <b>mc.kryvonclient.xyz</b> se configura en los DNS de Hostinger apuntando a tu conexión pública y al puerto de Minecraft. El panel privado es otro servicio: antes de asignarle un dominio debe configurarse un túnel con autenticación fuerte. No se activa automáticamente desde esta versión.</p></section>
 </div>
