@@ -1,89 +1,91 @@
 @echo off
 setlocal EnableExtensions
-title Kryvon Panel - Installer
+title Kryvon Panel - Agente local
 
 echo.
 echo  KRYVON PANEL
-echo  Paper 1.20.1 - Windows 11
+echo  Configuracion del agente Minecraft
 echo  --------------------------------------------
 echo.
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo [ERROR] No se encontro Node.js.
-  echo Instala Node.js 20 o superior desde https://nodejs.org/
+  echo [ERROR] No se encontro Node.js 20 o superior.
+  echo Instala Node.js desde https://nodejs.org/
   pause
   exit /b 1
 )
-
 where java >nul 2>nul
 if errorlevel 1 (
   echo [ERROR] No se encontro Java en PATH.
-  echo Instala Java compatible con Paper 1.20.1 y vuelve a abrir esta ventana.
+  echo Instala Java compatible con Paper 1.20.1.
   pause
   exit /b 1
 )
-
-echo Escribe la ruta COMPLETA de la carpeta de tu servidor Paper.
-echo Ejemplo: C:\Minecraft\KryvonServer
-set "SERVER_DIR="
-set /p "SERVER_DIR=Carpeta del servidor: "
-if not defined SERVER_DIR (
-  echo [ERROR] No ingresaste una carpeta.
-  pause
-  exit /b 1
-)
-if not exist "%SERVER_DIR%\" (
-  echo [ERROR] La carpeta no existe: "%SERVER_DIR%"
-  pause
-  exit /b 1
-)
-
-echo.
-echo Nombre del archivo .jar de Paper (normalmente paper-1.20.1.jar).
-set "PAPER_JAR=paper-1.20.1.jar"
-set /p "PAPER_JAR=Archivo JAR [%PAPER_JAR%]: "
-if not defined PAPER_JAR set "PAPER_JAR=paper-1.20.1.jar"
-if not exist "%SERVER_DIR%\%PAPER_JAR%" (
-  echo [ERROR] No se encontro "%PAPER_JAR%" dentro de "%SERVER_DIR%".
-  pause
-  exit /b 1
-)
-
-set "KRYVON_AGENT_TOKEN="
-for /f %%T in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString()"') do set "KRYVON_AGENT_TOKEN=%%T"
-if not defined KRYVON_AGENT_TOKEN (
-  echo [ERROR] No se pudo generar el token local.
-  pause
-  exit /b 1
-)
-
-set "MINECRAFT_SERVER_DIR=%SERVER_DIR%"
-set "PAPER_JAR=%PAPER_JAR%"
-set "KRYVON_PORT=47821"
 
 cd /d "%~dp0"
 if not exist "agent.js" (
-  echo [ERROR] No se encontro agent.js. Ejecuta este BAT desde la carpeta server-manager.
+  echo [ERROR] No se encontro agent.js.
+  pause
+  exit /b 1
+)
+if not exist "configurar-agente.ps1" (
+  echo [ERROR] Falta configurar-agente.ps1.
   pause
   exit /b 1
 )
 
 echo.
-echo  Configuracion completada.
-echo  Panel local: http://127.0.0.1:47821
-echo.
-echo  TOKEN DE ESTA SESION:
-echo  %KRYVON_AGENT_TOKEN%
-echo.
-echo  Copia el token en el panel. No lo compartas ni lo publiques.
-echo  El agente escucha solo en tu PC; no abras puertos del router.
-echo.
+echo Selecciona o confirma la carpeta de tu servidor en la ventana que aparecera.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0configurar-agente.ps1"
+if errorlevel 1 (
+  echo.
+  echo [ERROR] No se pudo configurar la carpeta del servidor o el archivo Paper.
+  pause
+  exit /b 1
+)
 
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:47821'"
-echo Iniciando agente... deja esta ventana abierta.
-echo Para detener el agente, presiona Ctrl+C.
+for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "$c=Get-Content -Raw -LiteralPath '%~dp0kryvon-config.json' | ConvertFrom-Json; $c.ServerDir"`) do set "MINECRAFT_SERVER_DIR=%%I"
+for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "$c=Get-Content -Raw -LiteralPath '%~dp0kryvon-config.json' | ConvertFrom-Json; $c.PaperJar"`) do set "PAPER_JAR=%%I"
+if not defined MINECRAFT_SERVER_DIR (
+  echo [ERROR] No se pudo leer la carpeta guardada.
+  pause
+  exit /b 1
+)
+if not defined PAPER_JAR (
+  echo [ERROR] No se pudo leer el JAR de Paper.
+  pause
+  exit /b 1
+)
+
 echo.
+echo Introduci el token de acceso que vas a usar en Kryvon Panel.
+echo Debe tener al menos 32 caracteres. Se utiliza tanto aqui como en el panel web.
+set "KRYVON_AGENT_TOKEN="
+set /p "KRYVON_AGENT_TOKEN=Token de Kryvon Panel: "
+if not defined KRYVON_AGENT_TOKEN (
+  echo [ERROR] El token no puede estar vacio.
+  pause
+  exit /b 1
+)
+powershell -NoProfile -Command "if ($env:KRYVON_AGENT_TOKEN.Length -lt 32) { exit 1 }"
+if errorlevel 1 (
+  echo [ERROR] El token debe tener al menos 32 caracteres.
+  pause
+  exit /b 1
+)
+
+set "KRYVON_PORT=47821"
+echo.
+echo Carpeta: %MINECRAFT_SERVER_DIR%
+echo Paper: %PAPER_JAR%
+echo Panel local: http://127.0.0.1:47821
+echo.
+echo Pega el mismo token en el apartado Acceso seguro del panel.
+echo No compartas el token ni abras el puerto 47821 en el router.
+echo Deja esta ventana abierta mientras uses el agente.
+echo.
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:47821'"
 node agent.js
 echo.
 echo El agente se detuvo.
