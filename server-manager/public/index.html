@@ -103,14 +103,41 @@ pre{background:#07060a;border:1px solid #292632;border-radius:13px}
 <div class="bot-head">
  <div class="bot-mark">◈</div>
  <div class="bot-copy"><h2>Kryvon Bot · Discord</h2><div class="bot-subtitle">Administración de la comunidad desde Kryvon Panel.</div></div>
- <span class="bot-pending">INTEGRACIÓN PENDIENTE</span>
+ <span class="pill" id="botStatusBadge">Sin iniciar sesión</span>
 </div>
 <div class="bot-grid">
- <div class="bot-feature"><b>Estado del bot</b><small>Conexión y latencia desde el backend alojado en Wispbyte.</small></div>
- <div class="bot-feature"><b>Mensajes y tickets</b><small>Consultar solicitudes de soporte y responderlas desde el panel.</small></div>
- <div class="bot-feature"><b>Moderación y registros</b><small>Consultar eventos y herramientas de administración del servidor Discord.</small></div>
+ <div class="bot-feature"><b>Estado del bot</b><small id="botStatusText">Esperando autenticación con Discord.</small></div>
+ <div class="bot-feature"><b>Servidor</b><small id="botGuildText">—</small></div>
+ <div class="bot-feature"><b>Conexión</b><small id="botLatencyText">—</small></div>
 </div>
-<div class="bot-foot">El bot sigue alojado en Wispbyte. Esta sección ya queda incorporada al diseño, pero todavía no está conectada: falta enlazarla de forma autenticada con los endpoints reales del backend. No introduzcas aquí el token del bot ni el secreto de Discord.</div>
+<div class="actions" style="margin-top:16px">
+ <a id="discordLogin" class="file" href="https://kryvon.wispbyte.app/auth/discord" style="text-decoration:none;display:inline-flex">Iniciar sesión con Discord</a>
+ <button class="secondary hidden" id="discordLogout">Cerrar sesión</button>
+ <button class="secondary" id="refreshBot">Actualizar estado</button>
+</div>
+<div id="botWorkspace" class="hidden" style="margin-top:20px">
+ <div class="bot-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="bot-feature">
+   <b>Enviar mensaje</b>
+   <label for="botChannel">Canal de Discord</label><select id="botChannel" style="width:100%;background:#08070d;border:1px solid #302b3a;border-radius:10px;padding:11px;color:#f7f5fb"></select>
+   <label for="botMessage">Mensaje</label><textarea id="botMessage" maxlength="2000" style="min-height:110px" placeholder="Escribí el mensaje para el canal seleccionado..."></textarea>
+   <div class="actions"><button id="sendBotMessage">Enviar mensaje</button></div>
+  </div>
+  <div class="bot-feature">
+   <b>Tickets de soporte</b>
+   <small>Tickets abiertos y cerrados creados desde el sistema actual de Kryvon Bot.</small>
+   <div class="actions"><button class="secondary" id="refreshTickets">Actualizar tickets</button></div>
+   <div class="items" id="ticketList" style="margin-top:12px">Cargando tickets...</div>
+  </div>
+ </div>
+ <div class="bot-feature" id="ticketConversation" style="margin-top:12px">
+  <b id="ticketTitle">Conversación del ticket</b>
+  <div id="ticketMessages" class="items" style="max-height:250px;margin:10px 0">Seleccioná un ticket para ver sus mensajes.</div>
+  <label for="ticketReply">Respuesta</label><textarea id="ticketReply" maxlength="2000" style="min-height:90px" placeholder="Escribí una respuesta para este ticket..."></textarea>
+  <div class="actions"><button id="sendTicketReply">Responder</button><button class="danger" id="closeTicket">Cerrar ticket</button></div>
+ </div>
+</div>
+<div class="bot-foot">La sesión se autoriza con Discord y solo permite entrar a la cuenta configurada como propietaria en Wispbyte. El token del bot y el secreto OAuth permanecen en el backend; nunca los pegues en este panel.</div>
 </section>
 <section class="card wide"><h2>Dominio y acceso remoto</h2><p class="hint">La dirección de juego <b>mc.kryvonclient.xyz</b> se configura en los DNS de Hostinger apuntando a tu conexión pública y al puerto de Minecraft. El panel privado es otro servicio: antes de asignarle un dominio debe configurarse un túnel con autenticación fuerte. No se activa automáticamente desde esta versión.</p></section>
 </div>
@@ -145,6 +172,91 @@ $("pauseLogs").onclick=()=>{logsPaused=!logsPaused;$("pauseLogs").textContent=lo
 $("clearLogs").onclick=()=>{$("console").replaceChildren();const note=document.createElement("span");note.className="log-line log-time";note.textContent="Vista limpiada. Los registros nuevos aparecerán aquí."; $("console").append(note);};
 
 $("token").value=token;
+const BOT_API="https://kryvon.wispbyte.app";
+let botAuthenticated=false, selectedTicket=null;
+async function botApi(route,method="GET",body){
+ const response=await fetch(BOT_API+route,{method,credentials:"include",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+ const data=await response.json().catch(()=>({error:"Respuesta no válida del backend Discord"}));
+ if(!response.ok)throw new Error(data.error||"No se pudo conectar con Kryvon Bot");
+ return data;
+}
+function setBotLoggedIn(ok){
+ botAuthenticated=ok;
+ $("botWorkspace").classList.toggle("hidden",!ok);
+ $("discordLogin").classList.toggle("hidden",ok);
+ $("discordLogout").classList.toggle("hidden",!ok);
+ $("botStatusBadge").textContent=ok?"Sesión autorizada":"Sin iniciar sesión";
+}
+async function refreshBot(){
+ try{
+  const me=await botApi("/api/me");
+  setBotLoggedIn(Boolean(me.authenticated));
+  if(!me.authenticated){$("botStatusText").textContent="Iniciá sesión con la cuenta propietaria de Discord.";return;}
+  const status=await botApi("/api/status");
+  $("botStatusText").textContent=status.botReady?"En línea · "+(status.botUser||"Kryvon Bot"):"Desconectado o iniciando";
+  $("botGuildText").textContent=(status.guildName||"Servidor no disponible")+" · "+(status.memberCount??"—")+" miembros · Prefijo "+(status.prefix||"kc");
+  $("botLatencyText").textContent=status.latency===null?"Sin conexión":status.latency+" ms";
+  $("botStatusBadge").textContent=status.botReady?"BOT EN LÍNEA":"BOT DESCONECTADO";
+  const channels=await botApi("/api/channels");
+  const select=$("botChannel"), previous=select.value;select.replaceChildren();
+  for(const channel of channels.channels){const option=document.createElement("option");option.value=channel.id;option.textContent="# "+channel.name;select.append(option);}
+  if([...select.options].some(o=>o.value===previous))select.value=previous;
+  await loadTickets();
+ }catch(e){
+  setBotLoggedIn(false);
+  $("botStatusText").textContent=e.message;
+  $("botStatusBadge").textContent="Error de conexión";
+ }
+}
+async function loadTickets(){
+ if(!botAuthenticated)return;
+ try{
+  const data=await botApi("/api/tickets"), list=$("ticketList");list.replaceChildren();
+  if(!data.tickets.length){list.textContent="No hay tickets registrados.";return;}
+  for(const ticket of data.tickets){
+   const button=document.createElement("button");button.className="file";button.type="button";
+   const name=document.createElement("span");name.textContent=(ticket.closed?"🔒 ":"🎫 ")+ticket.name;
+   const detail=document.createElement("small");detail.textContent=ticket.closed?"Cerrado":"Abierto";
+   button.append(name,detail);button.onclick=()=>openTicket(ticket);list.append(button);
+  }
+ }catch(e){$("ticketList").textContent=e.message;}
+}
+async function openTicket(ticket){
+ selectedTicket=ticket;
+ $("ticketTitle").textContent="Ticket · "+ticket.name;
+ $("ticketMessages").textContent="Cargando conversación...";
+ $("closeTicket").disabled=ticket.closed;$("sendTicketReply").disabled=ticket.closed;
+ try{
+  const data=await botApi("/api/tickets/"+encodeURIComponent(ticket.id)+"/messages");
+  $("ticketMessages").replaceChildren();
+  for(const message of data.messages){
+   const item=document.createElement("div");item.className="file";item.style.display="block";
+   const author=document.createElement("b");author.textContent=message.author+(message.bot?" · BOT":"");
+   const content=document.createElement("div");content.textContent=message.content;content.style.whiteSpace="pre-wrap";content.style.marginTop="6px";
+   const time=document.createElement("small");time.textContent=message.createdAt?new Date(message.createdAt).toLocaleString():"";
+   item.append(author,content,time);$("ticketMessages").append(item);
+  }
+  if(!data.messages.length)$("ticketMessages").textContent="Este ticket todavía no tiene mensajes.";
+ }catch(e){$("ticketMessages").textContent=e.message;}
+}
+$("refreshBot").onclick=refreshBot;
+$("discordLogout").onclick=async()=>{try{await botApi("/api/logout","POST",{});}catch(e){}setBotLoggedIn(false);$("botStatusText").textContent="Sesión cerrada.";};
+$("sendBotMessage").onclick=async()=>{
+ const channelId=$("botChannel").value,message=$("botMessage").value.trim();
+ if(!channelId||!message)return alert("Seleccioná un canal y escribí un mensaje.");
+ try{await botApi("/api/send-message","POST",{channelId,message});$("botMessage").value="";alert("Mensaje enviado a Discord.");}catch(e){alert(e.message);}
+};
+$("refreshTickets").onclick=loadTickets;
+$("sendTicketReply").onclick=async()=>{
+ if(!selectedTicket)return alert("Seleccioná un ticket primero.");
+ const message=$("ticketReply").value.trim();if(!message)return;
+ try{await botApi("/api/tickets/"+encodeURIComponent(selectedTicket.id)+"/reply","POST",{message});$("ticketReply").value="";await openTicket(selectedTicket);}catch(e){alert(e.message);}
+};
+$("closeTicket").onclick=async()=>{
+ if(!selectedTicket||selectedTicket.closed)return;
+ if(!confirm("¿Cerrar este ticket? El usuario dejará de poder responder."))return;
+ try{const result=await botApi("/api/tickets/"+encodeURIComponent(selectedTicket.id)+"/close","POST",{});alert(result.message||"Ticket cerrado.");selectedTicket.closed=true;await loadTickets();await openTicket(selectedTicket);}catch(e){alert(e.message);}
+};
 const fmtBytes=n=>{if(!Number.isFinite(n))return "—";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+" "+u[i];};
 async function api(route,method="GET",body){
  const headers={"x-kryvon-token":token};if(body)headers["Content-Type"]="application/json";
@@ -186,6 +298,7 @@ $("saveFile").onclick=async()=>{if(!openFile)return;try{const r=await api("file"
 $("refreshPlugins").onclick=loadPlugins;$("createBackup").onclick=async()=>{if(!confirm("Crear un ZIP con los archivos del servidor? Puede tardar y ocupar bastante espacio."))return;try{const r=await api("backup","POST",{});alert("Backup creado: "+r.name);loadBackups();}catch(e){alert(e.message);}};$("refreshGithub").onclick=loadGithub;
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["files","plugins","backups","github"].forEach(id=>$(id+"Panel").classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="files")loadFiles();if(b.dataset.tab==="plugins")loadPlugins();if(b.dataset.tab==="backups")loadBackups();if(b.dataset.tab==="github")loadGithub();});
 if(token){refreshStatus();refreshMetrics();loadFiles();}else{setStatus("Falta conectar el token");$("fileList").textContent="Conectá el agente.";}
+refreshBot();
 setInterval(()=>{refreshStatus();},1000);
 setInterval(()=>{refreshMetrics();},4000);
 </script>
