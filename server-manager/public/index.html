@@ -157,7 +157,7 @@ function setConnection(ok){$("connection").textContent=ok?"Agente conectado":"Si
 async function refreshStatus(){
  if(!token){setStatus("Falta conectar el token");setConnection(false);return;}
  try{const s=await api("status");$("dot").className="dot"+(s.running?" on":"");setStatus(s.running?"Servidor iniciado":"Servidor detenido");$("details").textContent="Carpeta: "+s.serverDir+" · JAR: "+s.jar;setConnection(true);
- const c=await api("console");$("console").textContent=(c.lines||[]).join("\n")||"Sin registros todavía.";$("console").scrollTop=$("console").scrollHeight;
+ const c=await api("console");renderLogs(c.lines||[]);
  }catch(e){$("dot").className="dot";setStatus(e.message);setConnection(false);}
 }
 async function refreshMetrics(){if(!token)return;try{const m=await api("metrics");
