@@ -34,5 +34,14 @@ El token no se guarda en el archivo de configuración. Si cerrás el agente, al 
 - No publiques tu IP doméstica.
 - El acceso remoto requiere configurar un túnel autenticado y protección adicional; esta versión es local.
 
-## Discord
-La conexión de Discord todavía no está integrada en esta versión del agente. Se añadirá como conexión separada al backend de Kryvon Bot en Wispbyte, sin copiar el token del bot al agente local ni exponerlo en el navegador.
+## Discord — Kryvon Bot
+La sección de Discord del panel se conecta al backend de Kryvon Bot alojado en Wispbyte. El backend debe tener actualizado `src/server.js` con las rutas de estado, canales y tickets.
+
+Variables de entorno que deben estar configuradas en Wispbyte:
+- `FRONTEND_ORIGIN=https://panel.kryvonclient.xyz`
+- `BOT_PREFIX=kc`
+- `OAUTH_CALLBACK_URL=https://kryvon.wispbyte.app/auth/discord/callback`
+
+Conservá los secretos existentes en Wispbyte. Nunca pegues el token del bot, el secreto OAuth ni el secreto de sesión en el navegador, el HTML o el agente local. La URL de callback debe coincidir exactamente con la registrada en Discord Developer Portal.
+
+La sesión del panel solo autoriza al usuario cuyo ID coincide con `OWNER_DISCORD_ID`. La integración permite consultar el estado, enviar mensajes a canales permitidos, leer tickets, responderlos y cerrarlos.
